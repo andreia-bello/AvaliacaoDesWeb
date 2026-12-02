@@ -1,0 +1,162 @@
+/* ===== 1. BASE: vale para a página toda ===== */
+
+/* Faz width/height contarem padding e borda junto.
+   Evita o input "estourar" para fora do cartão. */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #eef0f5;      /* cinza bem clarinho do fundo */
+    color: #1a1a1a;           /* texto quase preto */
+    margin: 0;                /* remove a margem padrão do navegador */
+    padding: 20px;            /* afasta o conteúdo das bordas da tela */
+}
+
+main {
+    max-width: 760px;         /* limita a largura */
+    margin: 0 auto;           /* centraliza na tela */
+}
+
+
+/* ===== 2. CABEÇALHO ===== */
+
+header {
+    margin-bottom: 20px;
+}
+
+header h1 {
+    font-size: 32px;
+    margin: 8px 0 12px;
+}
+
+header p {
+    color: #555;
+    font-size: 15px;
+    margin: 0;
+}
+
+
+/* ===== 3. CARTÕES (cada <section>) ===== */
+
+section {
+    background: white;
+    border: 1px solid #dfe3ea;
+    border-radius: 12px;
+    padding: 18px;            /* respiro DENTRO do cartão */
+    margin-bottom: 18px;      /* espaço ENTRE os cartões */
+}
+
+section h2 {
+    font-size: 22px;
+    margin: 4px 0 16px;
+}
+
+
+/* ===== 4. RÓTULO AZUL PEQUENO ("DADOS DO USUÁRIO") =====
+   Uma classe só, reaproveitada nos 3 lugares. */
+
+.eyebrow {
+    display: block;           /* faz o span ocupar a linha toda */
+    color: #2f5bea;
+    font-size: 12px;
+    font-weight: bold;
+    text-transform: uppercase; /* escreve em maiúsculas sem mudar o HTML */
+}
+
+
+/* ===== 5. CAMPOS ===== */
+
+.fields {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    /* "quantas colunas de pelo menos 200px couberem, dividindo o espaço igual" */
+    gap: 14px;
+    margin-bottom: 16px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;   /* rótulo em cima, input embaixo */
+    gap: 6px;
+    font-size: 14px;
+}
+
+.field input,
+.field select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #cfd6e0;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.field input:focus {
+    outline: 2px solid #2f5bea;   /* destaque ao clicar no campo */
+    border-color: transparent;
+}
+
+.field select:focus {
+    outline: 2px solid #2f5bea;
+    border-color: transparent;
+}
+
+
+/* ===== 6. BOTÕES ===== */
+
+.action {
+    display: flex;
+    flex-wrap: wrap;          /* em tela pequena, quebra para a linha de baixo */
+    gap: 8px;
+}
+
+button {
+    padding: 9px 14px;
+    border: none;
+    border-radius: 6px;
+    font-size: 13px;
+    cursor: pointer;          /* vira "mãozinha" ao passar o mouse */
+}
+
+.primary {
+    background: #2f5bea;
+    color: white;
+}
+
+.secundary {                  /* mesmo nome que está no seu HTML */
+    background: #e3e8f0;
+    color: #1a1a1a;
+}
+
+.danger {
+    background: #f9dcdc;
+    color: #b42318;
+}
+
+button:hover {
+    filter: brightness(0.95); /* escurece um pouquinho ao passar o mouse */
+}
+
+
+/* ===== 7. FEEDBACK E LISTA ===== */
+
+.feedback {
+    margin: 14px 0 0;
+    font-size: 14px;
+    color: #2f5bea;
+}
+
+#listaProdutos,
+#listaSaldos {
+    list-style: none;         /* tira as bolinhas */
+    margin: 0;
+    padding: 0;
+}
+
+#listaProdutos li,
+#listaSaldos li {
+    padding: 10px 0;
+    border-bottom: 1px solid #eef0f5;
+    font-size: 14px;
+}

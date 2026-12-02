@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Controle de Estoque</title>
+    <link rel="stylesheet" href="styles/style.css">
+</head>
+<body>
+    <main>
+        <header>
+            <h1> Controle de Estoque</h1>
+            <p>Cadastre, consulte, atualize e remova produtos em um só lugar</p>
+        </header>
+
+        <section>
+            <div>
+                <span>Dados</span>
+                <h2>Gerenciar estoque</h2>
+            </div>
+            <div class="fields">
+                <label class="field">
+                    <span>ID:</span>
+                    <input type="text" id="id" placeholder="Ex: 007" autocomplete="off">
+                </label>
+
+                <label class="field">
+                    <span>Produto:</span>
+                    <input type="text" id="produto" placeholder="Cadeira" autocomplete="off">
+                </label>
+
+                <label class="field">
+                    <span>Movimentação:</span>
+                    <select id="movimentacao">
+                        <option value="entrada">Entrada</option>
+                        <option value="saida">Saída</option>
+                    </select>
+                </label>
+
+                <label class="field">
+                    <span>Quantidade:</span>
+                    <input type="number" id="quantidade" placeholder="Ex: 007" autocomplete="off">
+                </label>
+
+                <label class="field">
+                    <span>Responsável:</span>
+                    <input type="text" id="responsavel" placeholder="Ex: João" autocomplete="off">
+                </label>
+
+            </div>
+
+            <div class="action">
+                <button class="primary" type="button" onclick="criar()">Criar produto</button>
+                <button class="secundary" type="button" onclick="buscartodos()">Buscar todos</button>
+                <button class="secundary" type="button" onclick="alterar()">Alterar</button>
+                <button class="danger" type="button" onclick="deletar()">Deletar</button>
+
+            </div>
+
+            <p class="feedback" id="resultado"></p>
+        </section>
+
+        <section>
+            <div>
+                <span>ESTOQUE ATUAL</span>
+                <h2>Saldo por produto</h2>
+            </div>
+            <ul id="listaSaldos"></ul>
+        </section>
+
+        <section>
+            <div>
+                <span>CADASTROS</span>
+                <h2>Lista de produtos</h2>
+            </div>
+            <ul id="listaProdutos"> </ul>
+        </section>
+    </main>
+
+    <script src="scripts/index.js"></script>
+</body>
+</html>
