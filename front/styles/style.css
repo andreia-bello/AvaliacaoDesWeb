@@ -1,162 +1,188 @@
-/* ===== 1. BASE: vale para a página toda ===== */
-
-/* Faz width/height contarem padding e borda junto.
-   Evita o input "estourar" para fora do cartão. */
 * {
     box-sizing: border-box;
 }
 
 body {
-    font-family: Arial, Helvetica, sans-serif;
-    background: #eef0f5;      /* cinza bem clarinho do fundo */
-    color: #1a1a1a;           /* texto quase preto */
-    margin: 0;                /* remove a margem padrão do navegador */
-    padding: 20px;            /* afasta o conteúdo das bordas da tela */
+    min-height: 100vh;
+    margin: 0;
+    padding: 32px 20px;
+    background: #f7f3eb;
+    color: #26312c;
+    font-family: "Trebuchet MS", Arial, sans-serif;
 }
 
 main {
-    max-width: 760px;         /* limita a largura */
-    margin: 0 auto;           /* centraliza na tela */
+    width: min(820px, 100%);
+    margin: 0 auto;
 }
 
-
-/* ===== 2. CABEÇALHO ===== */
-
 header {
-    margin-bottom: 20px;
+    margin-bottom: 24px;
+    padding: 0 4px;
 }
 
 header h1 {
-    font-size: 32px;
-    margin: 8px 0 12px;
+    margin: 0 0 8px;
+    color: #183a2f;
+    font-size: 36px;
 }
 
 header p {
-    color: #555;
-    font-size: 15px;
     margin: 0;
+    color: #657169;
+    font-size: 16px;
 }
 
-
-/* ===== 3. CARTÕES (cada <section>) ===== */
-
 section {
-    background: white;
-    border: 1px solid #dfe3ea;
-    border-radius: 12px;
-    padding: 18px;            /* respiro DENTRO do cartão */
-    margin-bottom: 18px;      /* espaço ENTRE os cartões */
+    margin-bottom: 18px;
+    padding: 22px;
+    background: #ffffff;
+    border: 1px solid #dde5df;
+    border-left: 5px solid #b8cdbd;
+    border-radius: 14px;
 }
 
 section h2 {
+    margin: 4px 0 18px;
+    color: #183a2f;
     font-size: 22px;
-    margin: 4px 0 16px;
 }
 
-
-/* ===== 4. RÓTULO AZUL PEQUENO ("DADOS DO USUÁRIO") =====
-   Uma classe só, reaproveitada nos 3 lugares. */
-
-.eyebrow {
-    display: block;           /* faz o span ocupar a linha toda */
-    color: #2f5bea;
+section div > span {
+    color: #6d806f;
     font-size: 12px;
     font-weight: bold;
-    text-transform: uppercase; /* escreve em maiúsculas sem mudar o HTML */
+    letter-spacing: 1.4px;
 }
-
-
-/* ===== 5. CAMPOS ===== */
 
 .fields {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    /* "quantas colunas de pelo menos 200px couberem, dividindo o espaço igual" */
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
     gap: 14px;
-    margin-bottom: 16px;
+    margin-bottom: 18px;
 }
 
 .field {
     display: flex;
-    flex-direction: column;   /* rótulo em cima, input embaixo */
-    gap: 6px;
+    flex-direction: column;
+    gap: 7px;
+    color: #48544e;
     font-size: 14px;
+    font-weight: bold;
 }
 
 .field input,
 .field select {
     width: 100%;
+    height: 44px;
     padding: 10px 12px;
-    border: 1px solid #cfd6e0;
-    border-radius: 6px;
-    font-size: 14px;
+    background: #fbfcfb;
+    border: 1px solid #cbd6ce;
+    border-radius: 8px;
+    color: #26312c;
+    font: 14px "Trebuchet MS", Arial, sans-serif;
 }
 
-.field input:focus {
-    outline: 2px solid #2f5bea;   /* destaque ao clicar no campo */
-    border-color: transparent;
-}
-
+.field input:focus,
 .field select:focus {
-    outline: 2px solid #2f5bea;
-    border-color: transparent;
+    outline: 3px solid #dceadf;
+    border-color: #789a80;
 }
-
-
-/* ===== 6. BOTÕES ===== */
 
 .action {
     display: flex;
-    flex-wrap: wrap;          /* em tela pequena, quebra para a linha de baixo */
-    gap: 8px;
+    flex-wrap: wrap;
+    gap: 10px;
 }
 
 button {
-    padding: 9px 14px;
-    border: none;
-    border-radius: 6px;
-    font-size: 13px;
-    cursor: pointer;          /* vira "mãozinha" ao passar o mouse */
-}
-
-.primary {
-    background: #2f5bea;
-    color: white;
-}
-
-.secundary {                  /* mesmo nome que está no seu HTML */
-    background: #e3e8f0;
-    color: #1a1a1a;
-}
-
-.danger {
-    background: #f9dcdc;
-    color: #b42318;
+    min-height: 42px;
+    padding: 10px 16px;
+    border: 0;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.15s, transform 0.15s;
 }
 
 button:hover {
-    filter: brightness(0.95); /* escurece um pouquinho ao passar o mouse */
+    transform: translateY(-1px);
 }
 
+.primary {
+    background: #2d684f;
+    color: #ffffff;
+}
 
-/* ===== 7. FEEDBACK E LISTA ===== */
+.primary:hover {
+    background: #235641;
+}
+
+.secundary {
+    background: #e8eee9;
+    color: #34513f;
+}
+
+.secundary:hover {
+    background: #dce6df;
+}
+
+.danger {
+    background: #f1d8d3;
+    color: #82382e;
+}
+
+.danger:hover {
+    background: #ecc4bc;
+}
 
 .feedback {
-    margin: 14px 0 0;
+    min-height: 20px;
+    margin: 16px 0 0;
+    color: #2d684f;
     font-size: 14px;
-    color: #2f5bea;
 }
 
 #listaProdutos,
 #listaSaldos {
-    list-style: none;         /* tira as bolinhas */
     margin: 0;
     padding: 0;
+    list-style: none;
 }
 
 #listaProdutos li,
 #listaSaldos li {
-    padding: 10px 0;
-    border-bottom: 1px solid #eef0f5;
+    padding: 12px 4px;
+    border-bottom: 1px solid #edf1ed;
+    color: #3d4942;
     font-size: 14px;
+}
+
+#listaProdutos li:last-child,
+#listaSaldos li:last-child {
+    border-bottom: 0;
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 20px 12px;
+    }
+
+    header h1 {
+        font-size: 28px;
+    }
+
+    section {
+        padding: 16px;
+    }
+
+    .action {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+
+    button {
+        width: 100%;
+    }
 }
